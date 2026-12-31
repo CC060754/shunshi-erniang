@@ -197,13 +197,66 @@
      ============================================================ */
   var ac = null;
   var noiseBuffer = null;
+  var masterNode = null;
+  var audioUnlocked = false;
+  var audioHintShown = false;
 
   function getAC() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    if (!ac) ac = new AC();
-    if (ac.state === 'suspended') ac.resume();
+    if (!ac) {
+      try { ac = new AC({ latencyHint: 'interactive' }); }
+      catch (e) { ac = new AC(); }
+    }
+    if (ac.state === 'suspended') {
+      try { ac.resume(); } catch (e2) {}
+    }
     return ac;
+  }
+
+  // 所有声音统一经过一个增益 + 压缩器：手机扬声器也能听清，同时避免多音叠加破音
+  function getMaster(ctx) {
+    if (!masterNode) {
+      masterNode = ctx.createGain();
+      masterNode.gain.value = 1.6;
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.knee.value = 24;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.004;
+      comp.release.value = 0.25;
+      masterNode.connect(comp);
+      comp.connect(ctx.destination);
+    }
+    return masterNode;
+  }
+
+  // 在第一次触摸 / 点击时同步解锁音频（iOS Safari / 微信内置浏览器必需）
+  function unlockAudio() {
+    var ctx = getAC();
+    if (!ctx) return;
+    try {
+      if (ctx.state === 'suspended') ctx.resume();
+      if (!audioUnlocked) {
+        var buf = ctx.createBuffer(1, 1, 22050);
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+        audioUnlocked = true;
+      }
+    } catch (e) {}
+  }
+
+  // 若点按后音频上下文仍未启动，给一次明确提示（只提示一次）
+  function maybeAudioHint() {
+    if (audioHintShown) return;
+    setTimeout(function () {
+      if (ac && ac.state !== 'running') {
+        audioHintShown = true;
+        showToast('声音还没启动：请再点一下屏幕，并确认手机静音开关已关闭、媒体音量已调高', 3600);
+      }
+    }, 500);
   }
 
   function getNoise(ctx) {
@@ -268,9 +321,8 @@
   function playTone(index) {
     var ctx = getAC();
     if (!ctx) return;
-    var out = ctx.createGain();
-    out.gain.value = 0.85;
-    out.connect(ctx.destination);
+    maybeAudioHint();
+    var out = getMaster(ctx);
     var id = TONES[index].id;
     if (id === 'water') {
       tone(ctx, out, { freq: 960, slideTo: 430, type: 'sine', t: 0.02, dur: 0.34, gain: 0.26, attack: 0.006 });
@@ -329,9 +381,7 @@
   function playSealSound() {
     var ctx = getAC();
     if (!ctx) return;
-    var out = ctx.createGain();
-    out.gain.value = 0.8;
-    out.connect(ctx.destination);
+    var out = getMaster(ctx);
     tone(ctx, out, { freq: 150, slideTo: 70, type: 'sine', t: 0.01, dur: 0.3, gain: 0.24, attack: 0.005 });
     noise(ctx, out, { t: 0.02, dur: 0.11, gain: 0.08, filter: 'lowpass', freq: 380, Q: 0.6 });
   }
@@ -625,12 +675,11 @@
     if (state.playing) return;
     var ctx = getAC();
     if (!ctx) { showToast('当前浏览器无法播放声音，请换一个浏览器试试', 2400); return; }
+    maybeAudioHint();
     state.playing = true;
     state.playTimers.forEach(clearTimeout);
     state.playTimers = [];
-    var out = ctx.createGain();
-    out.gain.value = 0.8;
-    out.connect(ctx.destination);
+    var out = getMaster(ctx);
     var startAt = ctx.currentTime + 0.12;
     var step = 0.44;
     var seq = MELODY;
@@ -654,9 +703,8 @@
   function previewInstrument(key) {
     var ctx = getAC();
     if (!ctx) return;
-    var out = ctx.createGain();
-    out.gain.value = 0.8;
-    out.connect(ctx.destination);
+    maybeAudioHint();
+    var out = getMaster(ctx);
     playInstNote(ctx, out, key, SCALE[3], 0.03, 0.5);
   }
 
@@ -880,7 +928,12 @@
   /* ============================================================
      事件绑定
      ============================================================ */
+  // 首次触摸即解锁音频（必须在用户手势中同步创建 / 恢复 AudioContext）
+  document.addEventListener('pointerdown', unlockAudio, { passive: true });
+  document.addEventListener('touchstart', unlockAudio, { passive: true });
+
   stage.addEventListener('click', function (e) {
+    unlockAudio();
     var t = e.target;
     if (!(t instanceof Element)) return;
 
