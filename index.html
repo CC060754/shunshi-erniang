@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顺时而酿 · 绍兴黄酒非遗数字体验</title>
+  <meta name="description" content="顺时而酿：从秋分第3日到冬至第7日，在一部手机里走铜盘地图、集五音成曲、写三十日酿酒日记。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239b3325'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23ffe9cd' font-family='serif'%3E%E9%85%BF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/showcase.css">
+  <script>
+    if (window.matchMedia('(max-width: 820px)').matches && !/[?&]desktop=1/.test(location.search)) {
+      location.replace('app.html');
+    }
+  </script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="顺时而酿 首页">
+      <span class="brand-seal">酿</span>
+      <span class="brand-text"><b>顺时而酿</b><small>绍兴黄酒 · 非遗数字体验</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#experience">体验</a>
+      <a href="#plays">三大玩法</a>
+      <a href="#films">概念短片</a>
+      <a href="#notes">设计手记</a>
+    </nav>
+    <a class="top-cta" href="app.html" target="_blank" rel="noopener">全屏体验 <span>↗</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="experience">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span>SHAOXING · 二十四节气里的绍兴黄酒</p>
+      <h1 class="hero-title">顺时<span>而酿</span></h1>
+      <p class="hero-sub">把一坛冬酿的三十天，酿成一页可玩的江南。</p>
+      <p class="hero-lead">从「秋分 · 第3日」的越城四馆，到「冬至 · 第7日」的三项非遗。走过铜盘地图，收集五种酿造的声音，写下三十日酿酒日记——在一部手机里，顺着节气，慢慢走近绍兴黄酒。</p>
+      <div class="hero-tags">
+        <span>秋分 · 第3日</span><span>冬至 · 第7日</span><span>冬酿三十日</span><span>五音成曲</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary" id="startBtn">开始体验 <span>→</span></button>
+        <a class="btn-text" href="app.html" target="_blank" rel="noopener">全屏打开手机版 ↗</a>
+      </div>
+      <p class="hero-note">无需登录 · 体验进度只在本次打开中保留，退出或刷新即重新开始</p>
+
+      <div class="module-index" aria-label="切换手机中的画面">
+        <button class="module-item on" data-screen-target="map">
+          <span class="mi-num">01</span>
+          <span class="mi-body"><b>铜盘地图</b><small>越城四馆 · 冬至三选一 · 故事回答</small></span>
+          <span class="mi-arrow">→</span>
+        </button>
+        <button class="module-item" data-screen-target="tones">
+          <span class="mi-num">02</span>
+          <span class="mi-body"><b>五音成曲</b><small>滴酒音效打卡 · 选一件乐器 · 合成进行曲</small></span>
+          <span class="mi-arrow">→</span>
+        </button>
+        <button class="module-item" data-screen-target="diary">
+          <span class="mi-num">03</span>
+          <span class="mi-body"><b>酿酒日记</b><small>三十日打卡日历 · 每天一句 · 蜡封今日</small></span>
+          <span class="mi-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-stage" id="heroStage">
+      <div class="stage-glow"></div>
+      <div class="stage-ring ring-a"></div>
+      <div class="stage-ring ring-b"></div>
+      <div class="stage-watermark" aria-hidden="true">酿</div>
+
+      <div class="pin pin-map"><i></i><span><b>铜盘地图</b><small>点入越城四馆</small></span></div>
+      <div class="pin pin-tones"><i></i><span><b>五音打卡</b><small>集齐五声成曲</small></span></div>
+      <div class="pin pin-diary"><i></i><span><b>酿酒日记</b><small>每天写一句</small></span></div>
+
+      <div class="phone" id="phone">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <iframe id="appFrame" src="app.html" title="顺时而酿手机端交互体验"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-badge">交互原型 <i>可直接点击</i></div>
+      <p class="phone-caption">↑ 在手机里直接点按 · 当前画面随右侧切换</p>
+    </div>
+  </section>
+
+  <!-- ================= 三大玩法 ================= -->
+  <section class="section plays" id="plays">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">THREE WAYS TO PLAY</p>
+          <h2 class="sec-title">三种方式，<br>走近一坛冬酿</h2>
+        </div>
+        <p class="sec-lead">不登录，不下载。点开就能用——跟着铜盘走一段路、听五种酿造的声音、在三十个格子里写下一句冬天。</p>
+      </div>
+
+      <div class="play-grid">
+        <article class="play-card">
+          <div class="pc-visual">
+            <img src="assets/images/04-venues.jpg" alt="越城四馆铜盘地图">
+            <span class="pc-tag">01 · BRONZE MAP</span>
+          </div>
+          <div class="pc-body">
+            <h3>铜盘地图 · 循着节气走绍兴</h3>
+            <p>一口铜盘，盛住绍兴的山水与酒香。秋分走进越城四馆，冬至则在莲花落、黄酒、青瓷三项非遗之间，择一处地标前往。</p>
+            <ul>
+              <li>越城四馆 · 中国黄酒博物馆等四座场馆</li>
+              <li>冬至三选一 · 莲花落 / 黄酒 / 青瓷</li>
+              <li>点位名片 · 地址、开放时间与步行导航</li>
+            </ul>
+            <button class="pc-link" data-screen-target="map">在手机里打开铜盘地图 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="play-card">
+          <div class="pc-visual">
+            <img src="assets/images/05-tones.jpg" alt="滴酒音效打卡五音成曲">
+            <span class="pc-tag">02 · FIVE TONES</span>
+          </div>
+          <div class="pc-body">
+            <h3>滴酒音效打卡 · 五音成曲</h3>
+            <p>浸米的水滴、蒸饭的蒸汽、发酵的咕嘟、压榨的滴落、陈酿的轻叩——五处点位，五段酿造音色。集齐之后，选一件乐器，合成你的《黄酒酿造进行曲》。</p>
+            <ul>
+              <li>五种音色 · 浸米 / 蒸饭 / 发酵 / 压榨 / 陈酿</li>
+              <li>六件乐器 · 编钟 · 古琴 · 竹笛 · 琵琶 · 陶鼓 · 埙</li>
+              <li>所有声音由浏览器实时合成，无需加载音频</li>
+            </ul>
+            <button class="pc-link" data-screen-target="tones">去听一听五种酿造声音 <span>→</span></button>
+          </div>
+        </article>
+
+        <article class="play-card">
+          <div class="pc-visual pc-visual-diary">
+            <img src="assets/images/07-diary.jpg" alt="酿酒日记三十日打卡日历">
+            <span class="pc-tag">03 · BREWING JOURNAL</span>
+          </div>
+          <div class="pc-body">
+            <h3>酿酒日记 · 三十日冬酿</h3>
+            <p>把三十日冬酿拆成六个阶段、三十个格子。每天写一句，系统自动匹配「浸米、蒸饭、落缸制曲、发酵、压榨煎酒、封坛」，盖上一枚蜡印，就是你的《冬酿日记》。</p>
+            <ul>
+              <li>三十日打卡日历 · 六个酿造阶段</li>
+              <li>今日一句 · 灵感签 · 蜡封今日</li>
+              <li>演示从第 13 日接着写，已备好前十二日</li>
+            </ul>
+            <button class="pc-link" data-screen-target="diary">翻开我的冬酿日记 <span>→</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 概念短片 ================= -->
+  <section class="section films" id="films">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">MOTION SKETCHES</p>
+          <h2 class="sec-title">先看两段十五秒的<br>冬酿转场</h2>
+        </div>
+        <p class="sec-lead">从冬至地图到越城四馆，从一滴酒入盏到一本日记合上——两段 AI 概念短片，为手机里的交互定下镜头的方向。</p>
+      </div>
+
+      <div class="film-grid">
+        <figure class="film-card">
+          <div class="film-frame">
+            <video controls muted loop playsinline autoplay preload="metadata" poster="assets/video/poster-map.jpg" aria-label="概念短片一：从冬至地图到越城四馆">
+              <source src="assets/video/concept-map.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="film-copy">
+            <span class="film-index">概念短片 01</span>
+            <h3>从冬至出发，走进越城四馆</h3>
+            <p>在冬至 · 第7日的三项非遗之间点选「黄酒」，乌篷船便载着视线落到秋分 · 第3日的越城四馆。放大馆区、查看名片、点按导航——镜头走过的，正是手机里可以点到的。</p>
+            <span class="film-meta">15 秒 · 竖屏概念演绎 · 含 AI 生成水印</span>
+          </figcaption>
+        </figure>
+
+        <figure class="film-card">
+          <div class="film-frame">
+            <video controls muted loop playsinline autoplay preload="metadata" poster="assets/video/poster-diary.jpg" aria-label="概念短片二：一滴入盏、五音成曲、日记封存">
+              <source src="assets/video/concept-diary.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="film-copy">
+            <span class="film-index">概念短片 02</span>
+            <h3>一滴入盏，三十日成记</h3>
+            <p>酒滴落入盏中，五音圆盘随之亮起；镜头再转到酿酒日记，写下一句、蜡封今日，一本《我的冬酿日记》慢慢合上。</p>
+            <span class="film-meta">15 秒 · 竖屏概念演绎 · 含 AI 生成水印</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="film-note">两段短片为 AI 生成的概念分镜，画面保留生成水印；最终可交互页面以手机模拟器中的页面为准。</p>
+    </div>
+  </section>
+
+  <!-- ================= 设计手记 ================= -->
+  <section class="section notes" id="notes">
+    <div class="wrap notes-grid">
+      <div class="notes-main">
+        <p class="sec-kicker">DESIGN NOTES</p>
+        <h2 class="sec-title">从七张画，<br>到一部可玩的手机页</h2>
+        <p class="notes-lead">画面沿用你提供的七张设定图：宣纸米、铜金、朱砂与青瓷绿，宋体标题配工笔山水。我们把「看得见」的设定，做成了「点得到」的体验。</p>
+        <ol class="note-list">
+          <li>
+            <span class="nl-num">01</span>
+            <div><b>原图做底，热区加层</b><p>铜盘、馆区、五音圆盘保留原画；可点的位置铺透明热区，进度条、收集状态与弹窗则用 HTML/CSS 重新绘制，所以数字会跟着你的操作变化。</p></div>
+          </li>
+          <li>
+            <span class="nl-num">02</span>
+            <div><b>声音是算出来的</b><p>水滴、蒸汽、咕嘟气泡、缓慢滴落、陶坛轻叩，以及编钟、古琴、竹笛、琵琶、陶鼓、埙——全部由 Web Audio 实时合成，页面不需要额外加载一个音频文件。</p></div>
+          </li>
+          <li>
+            <span class="nl-num">03</span>
+            <div><b>只在当下，不替你记住</b><p>体验进度只留在本次打开的页面内存里：音色收集、点位打卡、日记封存都是如此。退出、刷新或重新打开，就从秋分第一屏重新开始——像一次短暂的入席。</p></div>
+          </li>
+        </ol>
+        <div class="notes-links">
+          <a href="app.html" target="_blank" rel="noopener">打开手机端独立页面 ↗</a>
+          <a href="assets/images/06-guide.jpg" target="_blank" rel="noopener">查看素材 · 玩法总览长图 ↗</a>
+        </div>
+      </div>
+
+      <aside class="palette-card">
+        <p class="pc-kicker">COLOR & MATERIAL</p>
+        <h3>宣纸与铜金，<br>朱砂与青瓷</h3>
+        <p class="palette-desc">底色取宣纸的暖米色，主结构是带錾刻的铜盘；朱砂用于印章、按钮与蜡封，青瓷绿、麦黄与陶金落在六段酿造阶段的色块上。</p>
+        <div class="swatches">
+          <div class="swatch"><i style="background:#f1e1cd"></i><span>宣纸米<small>#F1E1CD</small></span></div>
+          <div class="swatch"><i style="background:#b9884e"></i><span>铜金<small>#B9884E</small></span></div>
+          <div class="swatch"><i style="background:#9e3325"></i><span>朱砂<small>#9E3325</small></span></div>
+          <div class="swatch"><i style="background:#3c2a1d"></i><span>墨褐<small>#3C2A1D</small></span></div>
+          <div class="swatch"><i style="background:#6f9a87"></i><span>青瓷绿<small>#6F9A87</small></span></div>
+          <div class="swatch"><i style="background:#c3934d"></i><span>麦黄<small>#C3934D</small></span></div>
+        </div>
+        <div class="material-row">
+          <span>宋体标题</span><span>蜡封 / 印章</span><span>卷轴 / 木牌</span><span>工笔铜盘</span>
+        </div>
+        <p class="palette-foot">文化线索：二十四节气 · 顺时而酿 · 冬酿三十日 · 绍兴非遗</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-seal">酿</span>
+      <div><b>顺时而酿</b><small>绍兴黄酒非遗数字体验 · 交互概念稿</small></div>
+    </div>
+    <p class="footer-note">本页为文化体验概念设计，非官方产品。场馆信息来自所提供素材，请以现场公示为准。<br>体验进度不写入本地存储：退出或刷新后重新开始。</p>
+    <a class="footer-top" href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script src="js/showcase.js"></script>
+</body>
+</html>

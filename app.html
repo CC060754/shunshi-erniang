@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ead8c2">
+  <title>顺时而酿 · 绍兴黄酒非遗体验</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239b3325'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23ffe9cd' font-family='serif'%3E%E9%85%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/images/web/02-map-autumn.webp">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+<div id="viewport">
+  <div id="stage" data-screen="map">
+
+    <!-- ============ 01 · 秋分地图（主屏） ============ -->
+    <section class="screen active" data-screen="map" aria-label="秋分 · 第3日 越城黄酒地图">
+      <img class="bg" src="assets/images/web/02-map-autumn.webp" alt="秋分第三日，绍兴越城黄酒地图铜盘" fetchpriority="high">
+
+      <!-- 铜盘中心：进入越城四馆 -->
+      <button class="hs hs-disc" style="left:150px;top:540px;width:660px;height:740px" data-goto="venues" aria-label="进入越城四馆"></button>
+      <!-- 左侧 打卡 / 日记 -->
+      <button class="hs hs-tile" style="left:52px;top:284px;width:118px;height:144px" data-goto="tones" aria-label="去打卡，收集酿造音色"></button>
+      <button class="hs hs-tile" style="left:52px;top:452px;width:118px;height:126px" data-goto="diary" aria-label="打开酿酒日记"></button>
+      <!-- 右侧 故事回答 -->
+      <button class="hs hs-tile" style="left:796px;top:478px;width:118px;height:104px" data-open="quiz" aria-label="故事回答，三道小问答"></button>
+      <!-- 底部三枚酿造徽章 -->
+      <button class="hs hs-round" style="left:170px;top:1392px;width:120px;height:120px" data-badge="0" aria-label="酿造徽章 · 顺时"></button>
+      <button class="hs hs-round" style="left:428px;top:1392px;width:120px;height:120px" data-badge="1" aria-label="酿造徽章 · 精工"></button>
+      <button class="hs hs-round" style="left:684px;top:1390px;width:120px;height:120px" data-badge="2" aria-label="酿造徽章 · 坛藏"></button>
+
+      <div class="pulse-hint" aria-hidden="true"></div>
+      <button class="season-chip" data-goto="winter" aria-label="切换到冬至地图"><span>冬至</span><i>换节气</i><b>›</b></button>
+
+      <!-- 动态收集条：覆盖原图上的静态数字 -->
+      <div class="collect-bar" id="collectBar" role="button" tabindex="0" aria-label="滴酒音色收集，去打卡">
+        <span class="cb-bowl" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44"><path d="M7 22c0 9 6 14 17 14s17-5 17-14H7Z" fill="#e8bf77" stroke="#8d5b2b" stroke-width="2.4"/><path d="M12 22c1-5 6-8 12-8s11 3 12 8" fill="#f6dfac" stroke="#8d5b2b" stroke-width="2.4"/><path d="M24 5c2 4 5 6 6 10" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="23" rx="11" ry="3" fill="#c98a3d" opacity=".75"/></svg>
+        </span>
+        <span class="cb-label">滴酒音色收集</span>
+        <span class="cb-notes" id="cbNotes" aria-hidden="true">
+          <i class="cb-note">♪</i><i class="cb-note">♪</i><i class="cb-note">♪</i><i class="cb-note">♪</i><i class="cb-note">♪</i>
+        </span>
+        <span class="cb-count" id="cbCount">0/5</span>
+        <span class="cb-btn">去打卡<b>›</b></span>
+      </div>
+
+      <!-- 首次进入的轻量引导条 -->
+      <div class="guide-banner" id="guideBanner">
+        <button class="gb-step" data-goto="venues"><i>①</i><span><b>点铜盘</b><small>走进越城四馆</small></span></button>
+        <button class="gb-step" data-goto="tones"><i>②</i><span><b>集五音</b><small>合成你的进行曲</small></span></button>
+        <button class="gb-step" data-goto="diary"><i>③</i><span><b>写一句</b><small>封存酿酒日记</small></span></button>
+        <div class="gb-foot">
+          <span>无需登录 · 进度仅在本次打开中保留</span>
+          <button class="gb-btn" id="guideDismiss">开始体验 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · 越城四馆 ============ -->
+    <section class="screen" data-screen="venues" aria-label="越城四馆地图">
+      <img class="bg" src="assets/images/web/04-venues.webp" alt="越城四馆：黄酒小镇展示馆、绍兴黄酒酒器展示馆、绍兴黄酒文化馆、中国黄酒博物馆" loading="lazy" decoding="async">
+      <button class="back-chip" data-back aria-label="返回秋分地图">‹ 返回</button>
+      <button class="hs venue-hs" style="left:196px;top:650px;width:186px;height:176px" data-venue="xiaozhen" aria-label="黄酒小镇展示馆"><span class="venue-check">✓</span></button>
+      <button class="hs venue-hs" style="left:366px;top:626px;width:212px;height:140px" data-venue="qiqi" aria-label="绍兴黄酒酒器展示馆"><span class="venue-check">✓</span></button>
+      <button class="hs venue-hs" style="left:288px;top:806px;width:194px;height:154px" data-venue="wenhua" aria-label="绍兴黄酒文化馆"><span class="venue-check">✓</span></button>
+      <button class="hs venue-hs" style="left:482px;top:898px;width:216px;height:182px" data-venue="museum" aria-label="中国黄酒博物馆"><span class="venue-check">✓</span></button>
+      <button class="hs venue-hs" style="left:682px;top:892px;width:252px;height:218px" data-venue="museum" aria-label="中国黄酒博物馆 点位名片"><span class="venue-check" style="display:none">✓</span></button>
+      <div class="bottom-note" style="left:246px;top:1568px;width:470px">点按场馆名称，查看点位详情</div>
+    </section>
+
+    <!-- ============ 03 · 中国黄酒博物馆 ============ -->
+    <section class="screen" data-screen="museum" aria-label="中国黄酒博物馆馆区导览">
+      <img class="bg" src="assets/images/web/01-museum.webp" alt="中国黄酒博物馆馆区导览图" loading="lazy" decoding="async">
+      <button class="back-chip" data-back aria-label="返回越城四馆">‹ 返回</button>
+      <button class="hs nav-card-hs" style="left:624px;top:966px;width:278px;height:164px" data-navtoast aria-label="导航：步行前往下大路557号"></button>
+      <button class="hs" style="left:272px;top:646px;width:156px;height:96px" data-venue="museum" aria-label="查看中国黄酒博物馆点位信息"></button>
+      <div class="bottom-note" style="left:258px;top:1566px;width:446px">点按「导航」，看看步行路线</div>
+    </section>
+
+    <!-- ============ 04 · 冬至三选一 ============ -->
+    <section class="screen" data-screen="winter" aria-label="冬至 · 第7日 三项非遗">
+      <img class="bg" src="assets/images/web/03-map-winter.webp" alt="冬至第七日，绍兴三项非遗地图：莲花落、黄酒、青瓷" loading="lazy" decoding="async">
+      <button class="back-chip" data-back aria-label="返回秋分地图">‹ 返回</button>
+      <button class="hs hs-ich" style="left:196px;top:510px;width:220px;height:200px" data-ich="lianhualuo" aria-label="莲花落 · 柯桥"></button>
+      <button class="hs hs-ich" style="left:420px;top:632px;width:196px;height:222px" data-goto="map" aria-label="黄酒 · 越城，进入秋分地图"></button>
+      <button class="hs hs-ich" style="left:652px;top:620px;width:180px;height:200px" data-ich="qingci" aria-label="青瓷 · 上虞"></button>
+      <button class="hs hs-tab" style="left:124px;top:1392px;width:232px;height:108px" data-ich="lianhualuo" aria-label="选择莲花落"></button>
+      <button class="hs hs-tab" style="left:378px;top:1392px;width:196px;height:108px" data-goto="map" aria-label="选择黄酒"></button>
+      <button class="hs hs-tab" style="left:610px;top:1392px;width:228px;height:108px" data-ich="qingci" aria-label="选择青瓷"></button>
+    </section>
+
+    <!-- ============ 05 · 滴酒音效打卡 ============ -->
+    <section class="screen" data-screen="tones" aria-label="滴酒音效打卡 · 五音成曲">
+      <img class="bg" src="assets/images/web/05-tones.webp" alt="一滴入盏，五音成曲：浸米、蒸饭、发酵、压榨、陈酿五段酿造音色" loading="lazy" decoding="async">
+      <button class="back-chip" data-back aria-label="返回秋分地图">‹ 返回</button>
+      <div id="toneLayer"></div>
+      <div class="tone-progress" id="toneProgress">音色 0/5</div>
+      <button class="hs hs-main-checkin" style="left:318px;top:1142px;width:344px;height:96px" id="btnNextTone" aria-label="点位打卡，收集下一段酿造音色"></button>
+      <button class="hs hs-compose" id="btnCompose" style="left:638px;top:1412px;width:176px;height:74px" aria-label="合成我的进行曲"></button>
+      <div class="tone-tip" id="toneTip">点按圆盘上的五处声音 · 或点「点位打卡」自动收集</div>
+    </section>
+
+    <!-- ============ 06 · 黄酒酿造进行曲（自绘） ============ -->
+    <section class="screen screen-custom" data-screen="composer" aria-label="黄酒酿造进行曲">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <button class="back-chip" data-back aria-label="返回五音打卡">‹ 返回</button>
+      <header class="cp-head">
+        <p class="cp-kicker">五音已集 · 酿曲有成</p>
+        <h2 class="cp-title">黄酒酿造进行曲</h2>
+        <p class="cp-sub">集齐五种酿造音色 · 选一件乐器 · 奏一支冬酿旋律</p>
+      </header>
+
+      <section class="cp-score" aria-label="五音曲谱">
+        <div class="cp-score-head"><span>五 音 成 谱</span><em>宫 · 商 · 角 · 徵 · 羽</em></div>
+        <ol class="cp-notes" id="cpNotes"></ol>
+      </section>
+
+      <div class="cp-bowl"><img src="assets/images/web/bowl.webp" alt="一滴黄酒落入盏中" loading="lazy" decoding="async"><span class="cp-bowl-ring"></span></div>
+      <p class="cp-motto">一滴入盏 · 五音成曲</p>
+
+      <p class="cp-pick-title">选一件乐器，为你的冬酿配器</p>
+      <div class="inst-row" id="instRow" role="radiogroup" aria-label="选择乐器"></div>
+
+      <button class="cp-play" id="cpPlay"><span class="cp-play-deco">✦</span><span id="cpPlayText">合成并演奏</span><span class="cp-play-deco">✦</span></button>
+      <p class="cp-hint" id="cpHint">点击合成，五声会依次响起</p>
+
+      <div class="cp-result" id="cpResult">
+        <div class="cpr-rod left"></div><div class="cpr-rod right"></div>
+        <p class="cpr-kicker">你 的 冬 酿 进 行 曲</p>
+        <p class="cpr-title" id="cpResultTitle">编钟版 · 待你奏响</p>
+        <p class="cpr-desc" id="cpResultDesc">五音化作宫商角徵羽，五声成曲，敬这一坛顺时而酿。</p>
+      </div>
+      <p class="cp-foot">试听旋律由页面实时合成 · 不会保存录音</p>
+    </section>
+
+    <!-- ============ 07 · 酿酒日记（自绘） ============ -->
+    <section class="screen screen-custom" data-screen="diary" aria-label="酿酒日记">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <button class="back-chip" data-back aria-label="返回秋分地图">‹ 返回</button>
+      <header class="dy-head">
+        <div class="dy-title-wrap">
+          <h2 class="dy-title">酿酒日记</h2>
+          <span class="dy-vseal">冬酿手记</span>
+        </div>
+        <p class="dy-sub">每天写一句，系统自动匹配酿造阶段</p>
+        <div class="dy-seals" aria-hidden="true"><span>顺<br>时</span><span>精<br>工</span><span>坛<br>藏</span></div>
+      </header>
+
+      <section class="dy-cal-card" aria-label="三十日打卡日历">
+        <div class="dy-cal-head">
+          <span class="dy-cal-title">酿造三十日打卡日历</span>
+          <span class="dy-cal-progress" id="dyTopProgress">已封存 12 / 30 日</span>
+        </div>
+        <div class="dy-rows" id="dyRows"></div>
+      </section>
+
+      <section class="dy-edit-card" aria-label="今日记录与封存">
+        <div class="dy-edit-head">
+          <span class="dy-edit-title">今日记录与封存</span>
+          <span class="dy-today-chip" id="dyTodayChip">第 13 日 · 落缸制曲</span>
+        </div>
+        <div class="dy-edit-body">
+          <div class="dy-input-wrap">
+            <textarea id="dyInput" maxlength="80" placeholder="点此写下今日一句……" aria-label="今日日记"></textarea>
+            <div class="dy-input-foot"><span id="dyCount">0 / 80</span></div>
+          </div>
+          <div class="dy-side">
+            <button class="dy-inspire" id="dyInspire">✦ 抽一枚灵感签</button>
+            <button class="dy-seal-btn" id="dySeal" aria-label="封存今日"><span>封存<br>今日</span></button>
+          </div>
+        </div>
+        <div class="dy-tip" id="dyTip">写下一句，系统会自动匹配到「落缸制曲」阶段</div>
+      </section>
+
+      <section class="dy-book" aria-label="我的冬酿日记">
+        <div class="dy-book-cover">
+          <span class="dy-book-vertical">我的冬酿日记</span>
+          <span class="dy-book-seal">冬酿</span>
+        </div>
+        <div class="dy-book-info">
+          <p class="dy-book-kicker">MY WINTER BREWING JOURNAL</p>
+          <p class="dy-book-title">绍兴 · 鉴湖水 · 三十日手记</p>
+          <div class="dy-book-bar"><i id="dyBookBar"></i></div>
+          <p class="dy-book-status" id="dyBookStatus">已封存 12 / 30 日 · 集满三十日换一枚酒标封面</p>
+        </div>
+      </section>
+      <p class="dy-foot">进度仅在本次打开中保留 · 刷新或退出后重新开始</p>
+    </section>
+
+    <!-- ============ 通用：点位详情底部抽屉 ============ -->
+    <div class="overlay hidden" id="venueOverlay">
+      <div class="overlay-scrim" data-close="venue"></div>
+      <div class="venue-sheet" id="venueSheet" role="dialog" aria-modal="true" aria-label="点位详情"></div>
+    </div>
+
+    <!-- ============ 通用：故事回答 / 非遗小卡片 ============ -->
+    <div class="overlay hidden" id="infoOverlay">
+      <div class="overlay-scrim" data-close="info"></div>
+      <div class="info-card" id="infoCard" role="dialog" aria-modal="true" aria-label="故事回答"></div>
+    </div>
+
+    <!-- 封存蜡印动画 -->
+    <div class="wax-stamp" id="waxStamp" aria-hidden="true"><span>封存</span></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
